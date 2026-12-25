@@ -1,0 +1,56 @@
+{
+  "info": {
+    "name": "E-Commerce Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8081/api/customers",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Asha\", \"email\": \"asha@example.com\", \"city\": \"Hyderabad\"}"
+        }
+      }
+    },
+    {
+      "name": "Get customer",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8081/api/customers/1"
+      }
+    },
+    {
+      "name": "Place order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:8082/api/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customerId\": 1, \"productName\": \"Phone\", \"quantity\": 1, \"totalAmount\": 999.0}"
+        }
+      }
+    },
+    {
+      "name": "Orders by customer",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8082/api/orders/customer/1"
+      }
+    }
+  ]
+}
